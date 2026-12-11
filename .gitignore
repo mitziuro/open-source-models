@@ -6,6 +6,4 @@
 .DS_Store
 Thumbs.db
 serving/target/
-.deploy/
 __pycache__/
-.env-config/

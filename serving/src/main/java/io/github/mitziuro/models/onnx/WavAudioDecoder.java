@@ -17,14 +17,14 @@ import java.io.IOException;
  * Resample-ul e prin interpolare liniară - suficient de precis pentru clasificare de
  * emoție (nu pentru procesare audio de calitate studio).
  */
-final class WavAudioDecoder {
+public final class WavAudioDecoder {
 
     static final int TARGET_SAMPLE_RATE = 16000;
 
     private WavAudioDecoder() {
     }
 
-    static float[] decodeMono16k(byte[] wavBytes) {
+    public static float[] decodeMono16k(byte[] wavBytes) {
         try (AudioInputStream in = AudioSystem.getAudioInputStream(new ByteArrayInputStream(wavBytes))) {
             AudioFormat format = in.getFormat();
             byte[] raw = in.readAllBytes();

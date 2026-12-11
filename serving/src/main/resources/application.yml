@@ -11,6 +11,9 @@ management:
     health:
       probes:
         enabled: true
+      group:
+        readiness:
+          include: readinessState,backend
 model:
   name: ${MODEL_NAME}
   type: ${MODEL_TYPE:text-classification}
@@ -20,3 +23,7 @@ model:
   max-concurrency: ${MODEL_MAX_CONCURRENCY:4}
   max-queue: ${MODEL_MAX_QUEUE:64}
   queue-timeout: ${MODEL_QUEUE_TIMEOUT:30s}
+  # onnx (ONNX Runtime in this process) | triton | vllm | sglang (runtime in the same pod)
+  backend: ${MODEL_BACKEND:onnx}
+  backend-url: ${MODEL_BACKEND_URL:http://127.0.0.1:8000}
+  backend-timeout: ${MODEL_BACKEND_TIMEOUT:60s}

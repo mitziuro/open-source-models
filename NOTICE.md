@@ -37,11 +37,10 @@ terms apply to its files, not the Apache-2.0 license of the code.
 ## Included without a stated license (private use only)
 
 These models state no license on Hugging Face, so all rights stay with their authors.
-Their files are kept here only because this repository is private. **Do not make this
-repository public or share these files** without the authors' permission. Removing
-`huggingface/cardiffnlp`, `huggingface/j-hartmann`, `sentiment_multilingual/` and
-`emotion_multilingual/` is enough, because `deploy.py` downloads both models from the
-source when their folders are missing.
+Their files were added for private use only. **Do not redistribute these files** without
+the authors' permission. Removing `huggingface/cardiffnlp`, `huggingface/j-hartmann`,
+`sentiment_multilingual/` and `emotion_multilingual/` is enough: both models can be
+downloaded from the source and exported again with `exporter/`.
 
 - cardiffnlp/twitter-xlm-roberta-base-sentiment
   (https://huggingface.co/cardiffnlp/twitter-xlm-roberta-base-sentiment), commit

@@ -10,12 +10,12 @@ import java.util.Map;
 import java.util.TreeMap;
 
 /** Citește maparea id2label din config.json - comună clasificatoarelor de text și audio. */
-final class OnnxConfigLabels {
+public final class OnnxConfigLabels {
 
     private OnnxConfigLabels() {
     }
 
-    static Map<Integer, String> read(Path configPath) {
+    public static Map<Integer, String> read(Path configPath) {
         try {
             JsonNode root = new ObjectMapper().readTree(Files.readString(configPath));
             JsonNode id2label = root.get("id2label");
