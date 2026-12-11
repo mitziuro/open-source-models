@@ -34,14 +34,22 @@ terms apply to its files, not the Apache-2.0 license of the code.
 - License: Apache License 2.0
 - Authors: SUPERB benchmark, https://superbbenchmark.org/
 
-## Listed but not redistributed
+## Included without a stated license (private use only)
 
-These models state no license on Hugging Face, so their files are not part of this
-repository. `deploy.py` downloads them from the source at deploy time.
+These models state no license on Hugging Face, so all rights stay with their authors.
+Their files are kept here only because this repository is private. **Do not make this
+repository public or share these files** without the authors' permission. Removing
+`huggingface/cardiffnlp`, `huggingface/j-hartmann`, `sentiment_multilingual/` and
+`emotion_multilingual/` is enough, because `deploy.py` downloads both models from the
+source when their folders are missing.
 
 - cardiffnlp/twitter-xlm-roberta-base-sentiment
   (https://huggingface.co/cardiffnlp/twitter-xlm-roberta-base-sentiment), commit
-  `f2f1202b1bdeb07342385c3f807f9c07cd8f5cf8`
+  `f2f1202b1bdeb07342385c3f807f9c07cd8f5cf8`. Files:
+  `huggingface/cardiffnlp/twitter-xlm-roberta-base-sentiment/` (original),
+  `sentiment_multilingual/` (ONNX)
 - j-hartmann/emotion-english-distilroberta-base
   (https://huggingface.co/j-hartmann/emotion-english-distilroberta-base), commit
-  `0e1cd914e3d46199ed785853e12b57304e04178b`
+  `0e1cd914e3d46199ed785853e12b57304e04178b`. Files:
+  `huggingface/j-hartmann/emotion-english-distilroberta-base/` (original),
+  `emotion_multilingual/` (ONNX)

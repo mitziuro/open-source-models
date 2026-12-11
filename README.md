@@ -5,15 +5,15 @@ Kubeflow/KServe. Each model is its own service with its own port, so services
 can be added, removed and scaled independently.
 
 The repository contains both the **original Hugging Face files** (for reference and
-re-export) and the **ONNX exports** the server loads, for every model whose license
-allows redistribution. Models without a stated license are listed with their Hugging
-Face link only: the deploy script downloads them and converts them to ONNX on the server.
+re-export) and the **ONNX exports** the server loads, for every model. This repository
+is **private**: two of the models state no license on Hugging Face and must not be
+redistributed (see [Licenses](#licenses)).
 
 | Port | Service | Model (URL name) | Hugging Face | License | In this repository |
 |---|---|---|---|---|---|
 | 7000 | `osm-toxic` | `toxic_multilingual` | [unitary/multilingual-toxic-xlm-roberta](https://huggingface.co/unitary/multilingual-toxic-xlm-roberta) | Apache-2.0 | original + ONNX |
-| 7001 | `osm-sentiment` | `sentiment_multilingual` | [cardiffnlp/twitter-xlm-roberta-base-sentiment](https://huggingface.co/cardiffnlp/twitter-xlm-roberta-base-sentiment) | none stated | link only, fetched at deploy |
-| 7002 | `osm-emotion` | `emotion_multilingual` | [j-hartmann/emotion-english-distilroberta-base](https://huggingface.co/j-hartmann/emotion-english-distilroberta-base) | none stated | link only, fetched at deploy |
+| 7001 | `osm-sentiment` | `sentiment_multilingual` | [cardiffnlp/twitter-xlm-roberta-base-sentiment](https://huggingface.co/cardiffnlp/twitter-xlm-roberta-base-sentiment) | none stated | original + ONNX (private use only) |
+| 7002 | `osm-emotion` | `emotion_multilingual` | [j-hartmann/emotion-english-distilroberta-base](https://huggingface.co/j-hartmann/emotion-english-distilroberta-base) | none stated | original + ONNX (private use only) |
 | 7003 | `osm-translation` | `translation` (Romanian → English) | [facebook/nllb-200-distilled-600M](https://huggingface.co/facebook/nllb-200-distilled-600M) | CC-BY-NC-4.0 | original + ONNX |
 | 7004 | `osm-voice` | `voice_emotion` | [superb/wav2vec2-base-superb-er](https://huggingface.co/superb/wav2vec2-base-superb-er) | Apache-2.0 | original + ONNX |
 
@@ -33,7 +33,7 @@ smoke-test.py                one real request to every deployed model
 modelconfig.py               reads and validates the model list
 ```
 
-Weights are stored with Git LFS (about 10 GB). To clone only the code, use
+Weights are stored with Git LFS (about 13 GB). To clone only the code, use
 `GIT_LFS_SKIP_SMUDGE=1 git clone ...`, then `git lfs pull --include "toxic_multilingual/*"` for
 what you need, or let the deploy download the models from Hugging Face.
 
