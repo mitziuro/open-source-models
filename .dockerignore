@@ -1,0 +1,5 @@
+**
+!serving/
+!serving/pom.xml
+!serving/src/
+!serving/src/**

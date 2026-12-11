@@ -1,0 +1,22 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: open-source-model-server
+  threads:
+    virtual:
+      enabled: true
+management:
+  endpoint:
+    health:
+      probes:
+        enabled: true
+model:
+  name: ${MODEL_NAME}
+  type: ${MODEL_TYPE:text-classification}
+  target-language: ${MODEL_TARGET_LANGUAGE:eng_Latn}
+  path: ${MODEL_PATH:/models}
+  api-key: ${MODEL_API_KEY:}
+  max-concurrency: ${MODEL_MAX_CONCURRENCY:4}
+  max-queue: ${MODEL_MAX_QUEUE:64}
+  queue-timeout: ${MODEL_QUEUE_TIMEOUT:30s}

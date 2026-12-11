@@ -1,0 +1,6 @@
+apiVersion: v2
+name: open-source-models
+description: Independent GPU ONNX inference services for open-source Hugging Face models, managed by KServe
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

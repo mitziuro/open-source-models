@@ -1,0 +1,81 @@
+image:
+  repository: dev.local/open-source-model-server
+  tag: ""
+  pullPolicy: Never
+modelRoot: ""
+# Node with the GPU and the model files (kubernetes.io/hostname); empty = any node.
+nodeName: ""
+# Address clients use to reach the hostPorts; shown in the Kubeflow UI as an annotation.
+externalHost: ""
+runtimeClassName: nvidia
+apiKeySecret: open-source-models-api
+# Namespace whose pods may call the models in-cluster (empty = only this namespace;
+# external callers always use the hostPorts).
+consumerNamespace: ""
+# Parallel inferences per model; extra requests queue (maxQueue) for up to queueTimeout.
+inference:
+  maxConcurrency: 4
+  maxQueue: 64
+  queueTimeout: 30s
+resources:
+  requests: {cpu: "500m", memory: 2Gi}
+  limits: {cpu: "4", memory: 6Gi, nvidia.com/gpu: 1}
+# The models. This is the single place where models are added, removed or changed;
+# deploy.py, smoke-test.py and the chart all read it. An environment values file
+# (e.g. environments/my-server.yaml, passed with --values)
+# is merged on top the way Helm merges values: entries are combined key by key, so to
+# drop a model listed here set it to null or "enabled: false" there.
+#
+# <key>:               model name in the URL (/v1/models/<key>:predict) and default folder
+#   enabled:           false removes the service (default true)
+#   type:              text-classification | translation | audio-classification
+#   name:              InferenceService name; at most 27 characters in kubeflow-user-example-com
+#   hostPort:          port on the server, unique, 7000-7100
+#   source:            Hugging Face link; the model is downloaded from here when missing
+#   revision:          Hugging Face commit to use (default main); pinned for reproducibility
+#   sourceLanguage:    translation only: source language fixed in the tokenizer
+#   targetLanguage:    translation only: NLLB target language code (default eng_Latn)
+#   folder, task, resources, expectLabels: optional, see README
+# KServe builds the host "<name>-predictor-<namespace>" (max 63 chars).
+models:
+  toxic_multilingual:
+    enabled: true
+    type: text-classification
+    name: osm-toxic
+    hostPort: 7000
+    source: https://huggingface.co/unitary/multilingual-toxic-xlm-roberta
+    revision: "4ad6f5c104d9ce813a1a2f33cac0c5b579ef6ee5"
+    expectLabels: [toxic]
+  sentiment_multilingual:
+    enabled: true
+    type: text-classification
+    name: osm-sentiment
+    hostPort: 7001
+    source: https://huggingface.co/cardiffnlp/twitter-xlm-roberta-base-sentiment
+    revision: "f2f1202b1bdeb07342385c3f807f9c07cd8f5cf8"
+  emotion_multilingual:
+    enabled: true
+    type: text-classification
+    name: osm-emotion
+    hostPort: 7002
+    source: https://huggingface.co/j-hartmann/emotion-english-distilroberta-base
+    revision: "0e1cd914e3d46199ed785853e12b57304e04178b"
+  translation:
+    enabled: true
+    type: translation
+    name: osm-translation
+    hostPort: 7003
+    source: https://huggingface.co/facebook/nllb-200-distilled-600M
+    revision: "f8d333a098d19b4fd9a8b18f94170487ad3f821d"
+    sourceLanguage: ron_Latn
+    targetLanguage: eng_Latn
+    resources:
+      requests: {cpu: "1", memory: "6Gi"}
+      limits: {cpu: "6", memory: "12Gi", nvidia.com/gpu: 1}
+  voice_emotion:
+    enabled: true
+    type: audio-classification
+    name: osm-voice
+    hostPort: 7004
+    source: https://huggingface.co/superb/wav2vec2-base-superb-er
+    revision: "441a7599c3b22107314dcbd9166621c5c83f2cc5"

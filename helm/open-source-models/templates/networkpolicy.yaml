@@ -1,0 +1,33 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ .Release.Name }}-inference
+spec:
+  podSelector:
+    matchExpressions:
+      - key: serving.kserve.io/inferenceservice
+        operator: In
+        values:
+        {{- range $model, $settings := .Values.models }}
+        {{- if $settings.enabled }}
+          - {{ $settings.name }}
+        {{- end }}
+        {{- end }}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        {{- if .Values.consumerNamespace }}
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: {{ .Values.consumerNamespace }}
+        {{- end }}
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: {{ .Release.Namespace }}
+      ports:
+        - {protocol: TCP, port: 8080}
+    # Host ports are intentionally exposed. Predict requests require X-Api-Key.
+    - from:
+        - ipBlock: {cidr: 0.0.0.0/0}
+      ports:
+        - {protocol: TCP, port: 8080}
