@@ -1,0 +1,7 @@
+# torch comes from the CPU-only index (see Dockerfile): no CUDA libraries in the image.
+transformers==5.27.1
+fastapi==0.168.0
+uvicorn==0.56.0
+numpy==2.5.5
+sentencepiece==0.2.3
+protobuf==7.37.0

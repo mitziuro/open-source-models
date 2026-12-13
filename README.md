@@ -27,6 +27,8 @@ huggingface/<org>/<model>/   original files from Hugging Face, at the pinned com
 <model>/                     ONNX export loaded by the server (one folder per model)
 serving/                     model server: Java 21, Spring Boot; runs the model with ONNX Runtime
                              GPU (CUDA 12.5), or is the API adapter in front of Triton/vLLM/SGLang
+transformers/                Python server (FastAPI + PyTorch CPU) that runs the original
+                             huggingface/ files directly, same API, no ONNX export
 exporter/                    Docker image: converts a Hugging Face model to ONNX (optimum), and
                              builds the Triton greedy decoder of the translation model
 Dockerfile                   image of the model server
@@ -135,6 +137,37 @@ with `config.pbtxt` = `backend: "onnxruntime"`, `max_batch_size: 0`, one `KIND_G
 instance. `triton_decoder.py` adds a Slice of the last position and an ArgMax to the
 decoder, so only the next token id crosses HTTP instead of the full vocabulary logits; the
 external weight files are referenced, not copied.
+
+## Original models without ONNX: `transformers/`
+
+`transformers/` is a second implementation of the same API in Python: it loads the
+original files from `huggingface/<org>/<model>` with Hugging Face Transformers and runs
+them with PyTorch on CPU. No ONNX export, no Triton, no GPU. One container per model, like
+the Java server.
+
+```bash
+docker build -t spica-transformers-server transformers/
+docker run --rm -p 8080:8080 \
+  -v "$PWD/huggingface/unitary/multilingual-toxic-xlm-roberta:/models:ro" \
+  -e MODEL_NAME=toxic_multilingual -e MODEL_TYPE=text-classification \
+  -e MODEL_API_KEY=secret spica-transformers-server
+```
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `MODEL_NAME` | (required) | name in the URL, `/v1/models/<name>:predict` |
+| `MODEL_TYPE` | (required) | `text-classification`, `translation` or `audio-classification` |
+| `MODEL_PATH` | `/models` | folder with the original Hugging Face files |
+| `MODEL_API_KEY` | empty (no check) | value expected in `X-Api-Key` |
+| `MODEL_SOURCE_LANGUAGE` / `MODEL_TARGET_LANGUAGE` | `ron_Latn` / `eng_Latn` | translation languages (NLLB codes) |
+| `MODEL_MAX_NEW_TOKENS` | `256` | translation output limit (greedy decoding) |
+| `MODEL_THREADS` | PyTorch default | CPU threads used by one request |
+| `MODEL_MAX_CONCURRENCY` / `MODEL_MAX_QUEUE` / `MODEL_QUEUE_TIMEOUT` | `4` / `64` / `30` s | parallel requests, waiting requests (HTTP 429 above it) |
+
+Scores are the same as the ONNX exports (largest difference 0.0001 on the test
+sentences), and the translations are identical. Measured on 24 CPU cores: classification
+20 to 30 ms, voice emotion about 120 ms, translation of one sentence about 0.4 s with 12
+threads (about 1.1 s with 4).
 
 ## Development
 
